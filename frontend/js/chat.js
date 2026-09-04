@@ -3,8 +3,13 @@ const userInput = document.getElementById("user-input");
 const sendButton = document.getElementById("send-button");
 
 
+// FastAPI backend URL
+const API_URL = "http://localhost:8000/chat";
+
+
 // Add a message to the chat
 function addMessage(text, sender) {
+
     const message = document.createElement("div");
 
     message.classList.add("message");
@@ -19,19 +24,18 @@ function addMessage(text, sender) {
 
     chatBox.appendChild(message);
 
-    // Scroll to the latest message
+    // Scroll to latest message
     chatBox.scrollTop = chatBox.scrollHeight;
 
     return message;
 }
 
 
-// Send message
-function sendMessage() {
+// Send message to FastAPI
+async function sendMessage() {
 
     const message = userInput.value.trim();
 
-    // Do nothing if input is empty
     if (message === "") {
         return;
     }
@@ -39,28 +43,61 @@ function sendMessage() {
     // Display user's message
     addMessage(message, "user");
 
-    // Show temporary thinking message
-    const thinkingMessage = addMessage("Thinking...", "bot");
+    // Clear input
+    userInput.value = "";
 
-    // Disable input while processing
+    // Disable input while waiting
     userInput.disabled = true;
     sendButton.disabled = true;
 
-    // Temporary delay to simulate AI processing
-    setTimeout(() => {
+    // Show loading message
+    const thinkingMessage = addMessage("Thinking...", "bot");
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+
+        // Check whether request was successful
+        if (!response.ok) {
+            throw new Error("Server returned an error");
+        }
+
+
+        const data = await response.json();
+
+
+        // Replace "Thinking..." with AI response
+        thinkingMessage.textContent = data.response;
+
+
+    } catch (error) {
+
+        console.error("Error:", error);
 
         thinkingMessage.textContent =
-            "I received your message. Llama connection will be added next.";
+            "Unable to connect to the AI server.";
 
-        userInput.disabled = false;
-        sendButton.disabled = false;
+    }
 
-        userInput.focus();
 
-    }, 1000);
+    // Enable input again
+    userInput.disabled = false;
+    sendButton.disabled = false;
 
-    // Clear input
-    userInput.value = "";
+    userInput.focus();
 }
 
 
