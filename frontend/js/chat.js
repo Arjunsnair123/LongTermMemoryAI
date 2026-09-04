@@ -19,8 +19,10 @@ function addMessage(text, sender) {
 
     chatBox.appendChild(message);
 
-    // Automatically scroll to the latest message
+    // Scroll to the latest message
     chatBox.scrollTop = chatBox.scrollHeight;
+
+    return message;
 }
 
 
@@ -37,17 +39,28 @@ function sendMessage() {
     // Display user's message
     addMessage(message, "user");
 
-    // Temporary response
-    addMessage(
-        "I received your message. Llama connection will be added next.",
-        "bot"
-    );
+    // Show temporary thinking message
+    const thinkingMessage = addMessage("Thinking...", "bot");
+
+    // Disable input while processing
+    userInput.disabled = true;
+    sendButton.disabled = true;
+
+    // Temporary delay to simulate AI processing
+    setTimeout(() => {
+
+        thinkingMessage.textContent =
+            "I received your message. Llama connection will be added next.";
+
+        userInput.disabled = false;
+        sendButton.disabled = false;
+
+        userInput.focus();
+
+    }, 1000);
 
     // Clear input
     userInput.value = "";
-
-    // Put cursor back in input
-    userInput.focus();
 }
 
 
