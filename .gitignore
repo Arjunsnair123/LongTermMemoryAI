@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+.env
+.env.*
+
+data/chroma/
+
+*.log
+.DS_Store
