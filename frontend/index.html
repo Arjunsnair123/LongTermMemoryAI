@@ -16,34 +16,49 @@
 
         <!-- Header -->
         <header class="chat-header">
-            <h1>Long-Term Memory AI</h1>
-            <p>Usage-Aware Adaptive Forgetting</p>
+            <div>
+                <h1>Long-Term Memory AI</h1>
+                <p>Usage-Aware Adaptive Forgetting</p>
+            </div>
+
+            <button id="clear-button" class="clear-button">
+                Clear Chat
+            </button>
         </header>
 
-        <!-- Chat messages -->
+
+        <!-- Chat area -->
         <main id="chat-box" class="chat-box">
 
             <div class="message bot-message">
-                Hello! I'm your AI assistant. How can I help you?
+                <div class="message-text">
+                    Hello! I'm your AI assistant. How can I help you?
+                </div>
+
+                <span class="message-time">Now</span>
             </div>
 
         </main>
 
+
         <!-- Input area -->
         <footer class="input-area">
 
-            <input
-                type="text"
+            <textarea
                 id="user-input"
                 placeholder="Type your message..."
-                autocomplete="off"
-            >
+                rows="1"
+            ></textarea>
 
             <button id="send-button">
                 Send
             </button>
 
         </footer>
+
+        <div class="footer-info">
+            Long-Term Memory AI • Your conversations are processed by the AI backend
+        </div>
 
     </div>
 
