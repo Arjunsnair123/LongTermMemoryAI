@@ -1,0 +1,30 @@
+[
+    {
+        "id": "q1",
+        "query": "What programming language does the user prefer for AI projects?",
+        "relevant_memory_text": [
+            "User prefers Python for AI projects."
+        ]
+    },
+    {
+        "id": "q2",
+        "query": "What is the name of the user's dog?",
+        "relevant_memory_text": [
+            "User has a pet dog named Max."
+        ]
+    },
+    {
+        "id": "q3",
+        "query": "What subject is the user studying?",
+        "relevant_memory_text": [
+            "User is studying neural networks."
+        ]
+    },
+    {
+        "id": "q4",
+        "query": "Does the user have any food allergies?",
+        "relevant_memory_text": [
+            "User is allergic to peanuts."
+        ]
+    }
+]
