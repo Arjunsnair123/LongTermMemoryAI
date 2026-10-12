@@ -1,0 +1,15 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Large downloads (fetched by setup.sh)
+models/
+data/
+
+# Personal chatbot memory: never commit this
+state/
+
+# Run outputs
+results/*.log
+results/*_reranker/

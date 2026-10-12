@@ -1,0 +1,11 @@
+# Install PyTorch CPU first:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+transformers==5.19.0
+huggingface_hub==2.2.0
+numpy==2.5.3
+chromadb==1.5.9
+gradio==6.30.0
+gradio_client==2.7.2
+# llama-cpp-python compiles from source; it needs gcc/g++ (CMAKE_ARGS="-DGGML_NATIVE=ON" for best CPU speed)
+llama_cpp_python==0.3.36
