@@ -104,7 +104,7 @@ Your task is to analyze the dialogue session and extract salient, persistent per
 Guidelines:
 1. Focus on enduring user facts (e.g., user's job, hobbies, family, location, goals, preferences, recurring topics).
 2. Do NOT extract ephemeral small-talk, greetings, or trivial conversational filler.
-3. Express each memory as a concise, third-person declarative summary (e.g. "User is preparing for a marathon in November").
+3. Express each memory as a concise, third-person declarative summary starting with "User", using only facts stated in this conversation.
 4. Return a JSON object with a 'memories' list of extracted topic summaries."""
 
 EXTRACT_SCHEMA = {

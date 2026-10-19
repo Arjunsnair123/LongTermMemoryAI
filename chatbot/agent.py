@@ -98,7 +98,8 @@ class ChatbotAgent:
         cited = verify_citations(self.llm, query, reply, memories, llm_cited)
 
         if learn and chosen:  # Retrospective Reflection: cited -> +1, not cited -> -1
-            self.rr.feedback(q_vec, cand_emb, chosen, cited)
+            # `cited` indexes into `memories`; feedback() expects candidate positions like `chosen`
+            self.rr.feedback(q_vec, cand_emb, chosen, [chosen[i] for i in cited])
         if memories:  # usage statistics for pruning
             self.bank.record_usage([m["id"] for m in memories], [memories[i]["id"] for i in cited],
                                    selected=len(cand) > self.cfg.top_m)
