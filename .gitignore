@@ -13,3 +13,6 @@ state/
 # Run outputs
 results/*.log
 results/*_reranker/
+
+# Benchmark outputs
+results/
