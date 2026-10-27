@@ -7,5 +7,10 @@ numpy==2.5.3
 chromadb==1.5.9
 gradio==6.30.0
 gradio_client==2.7.2
+# For GPU offload build with CUDA: CMAKE_ARGS="-DGGML_CUDA=on" (needs the CUDA toolkit / nvcc).
 # llama-cpp-python compiles from source; it needs gcc/g++ (CMAKE_ARGS="-DGGML_NATIVE=ON" for best CPU speed)
 llama_cpp_python==0.3.36
+# Optional, for the CUDA llama-cpp-python wheel (pip install --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 llama_cpp_python==0.3.36);
+# chatbot/llm.py preloads these libs, so no LD_LIBRARY_PATH or CUDA toolkit is needed.
+nvidia-cuda-runtime-cu12==12.4.127
+nvidia-cublas-cu12==12.4.5.8

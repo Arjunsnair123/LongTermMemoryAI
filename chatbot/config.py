@@ -1,4 +1,5 @@
 """Paths and hyper-parameters. Retrieval and RL defaults follow RMM (Tan et al., 2025, App. A.1)."""
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -13,6 +14,9 @@ class Config:
     n_ctx: int = 8192
     n_threads: int = 6  # physical cores; measured fastest on this machine
     temperature: float = 0.0
+    # Layers offloaded to the GPU (needs a CUDA build of llama-cpp-python; ignored on CPU builds).
+    # 4 GB VRAM fits ~16 of 32 layers at n_ctx=8192; set LLM_GPU_LAYERS=0 for CPU only, -1 for all.
+    n_gpu_layers: int = int(os.environ.get("LLM_GPU_LAYERS", 16))
 
     # Retrieval (paper: Top-K = 20, Top-M = 5)
     top_k: int = 20
