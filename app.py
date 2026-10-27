@@ -113,6 +113,10 @@ def restore_memory(mem_id):
     return _act(agent.bank.restore, mem_id)
 
 
+def page_state():
+    return list(agent.session), stats_md(), bank_rows(), archive_rows()
+
+
 def prune_now():
     pruned = prune(agent.bank, cfg)
     return (pruned_md(pruned),) + _act(lambda i: None, "")
@@ -154,6 +158,12 @@ with gr.Blocks(title="Memory Chatbot") as demo:
     del_btn.click(delete_memory, mem_id, managed)
     restore_btn.click(restore_memory, mem_id, managed)
     prune_btn.click(prune_now, None, [retrieved, *managed])
+
+    # Component values above are computed once, when the server starts. Without this, every page
+    # open or reload (including the automatic reload a browser does when a backgrounded tab loses
+    # its connection) showed that start-up snapshot: an empty bank and chat, although the memories
+    # and the unfinished session were safely on disk. Re-read the live state on every page load.
+    demo.load(page_state, None, [chat, stats, bank, archive])
 
 if __name__ == "__main__":
     demo.queue(default_concurrency_limit=1).launch(server_port=args.port, share=args.share)
